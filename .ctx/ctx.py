@@ -944,7 +944,8 @@ def update_cmd(args):
     was = version()
     newv = gits("show", f"{new}:.ctx/VERSION") or "?"
     r = subprocess.run(["git", "merge", "--no-ff", "--no-edit", "-m",
-                        f"ctx: update the system {was} -> {newv}", new], capture_output=True)
+                        f"ctx: update the system {was} -> {newv}" if was != newv
+                        else f"ctx: update the system to {new[:7]} ({newv})", new], capture_output=True)
     if r.returncode:
         conflicted = gits("diff", "--name-only", "--diff-filter=U")
         subprocess.run(["git", "merge", "--abort"], capture_output=True)
@@ -955,7 +956,8 @@ def update_cmd(args):
               + (r.stderr or r.stdout).decode(errors="replace").strip(), file=sys.stderr)
         return 1
     setup(quiet=True)
-    print(f"ctx update: {was} -> {newv}, merged as {gits('rev-parse', '--short', 'HEAD')}.")
+    moved = f"{was} -> {newv}" if was != newv else f"{newv}, system commit {new[:7]}"
+    print(f"ctx update: {moved}, merged as {gits('rev-parse', '--short', 'HEAD')}.")
     notes = gits("show", f"{new}:.ctx/CHANGES.md")
     if notes:
         print("  What changed is in .ctx/CHANGES.md; read its top entry.")
