@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "git -c \"alias.ctx=!sh .ctx/ctx\" ctx session-start --json",
+        "powershell": "git -c \"alias.ctx=!sh .ctx/ctx\" ctx session-start --json",
+        "cwd": ".",
+        "timeoutSec": 60
+      }
+    ]
+  }
+}

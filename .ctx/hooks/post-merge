@@ -1,0 +1,6 @@
+#!/bin/sh
+# A merge keeps our INDEX.md (it is generated); bring it level with the merged
+# tree. The next commit stages it.
+root=$(git rev-parse --show-toplevel) || exit 0
+sh "$root/.ctx/ctx" index >/dev/null 2>&1
+exit 0

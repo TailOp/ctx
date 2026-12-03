@@ -1,0 +1,7 @@
+# Outside the memory: files handed over, and working files. Never committed.
+/inbox/
+/scratch/
+.env
+*.env
+.claude/settings.local.json
+__pycache__/

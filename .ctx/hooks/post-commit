@@ -1,0 +1,6 @@
+#!/bin/sh
+# After `git commit <paths>` the regenerated INDEX.md is in the commit but not
+# in the real index; this restages it.
+root=$(git rev-parse --show-toplevel) || exit 0
+sh "$root/.ctx/ctx" index --settle >/dev/null 2>&1
+exit 0

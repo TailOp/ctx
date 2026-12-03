@@ -1,0 +1,5 @@
+* text=auto eol=lf
+INDEX.md merge=ctx-index
+*.png binary
+*.jpg binary
+*.pdf binary

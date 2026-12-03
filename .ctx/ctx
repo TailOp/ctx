@@ -1,0 +1,12 @@
+#!/bin/sh
+# Finds a Python 3 and runs ctx.py. Git hooks and the `git ctx` alias call
+# this; it runs under the sh that Git for Windows bundles, too.
+here=$(dirname "$0")
+for py in python3 python "py -3"; do
+  if $py -c 'import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)' >/dev/null 2>&1; then
+    exec $py "$here/ctx.py" "$@"
+  fi
+done
+echo "ctx: no Python 3.8 or newer was found (tried python3, python, py -3), so nothing was checked." >&2
+echo "ctx: install Python (Windows: winget install Python.Python.3.13), open a new terminal, and run this again." >&2
+exit 127

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Regenerates every INDEX.md from the git index, then checks what the commit
+# would hold. Blocks only on a found violation: with no Python, or on an
+# internal error, the commit goes through (CI is the backstop).
+root=$(git rev-parse --show-toplevel) || exit 0
+sh "$root/.ctx/ctx" index --staged
+# A commit that held only a hand edit to a generated INDEX.md is now empty.
+if [ ! -f "$(git rev-parse --git-dir)/MERGE_HEAD" ] && git rev-parse -q --verify HEAD >/dev/null \
+   && git diff --cached --quiet; then
+  echo "ctx: nothing is left to commit: INDEX.md is generated, and the edit staged for it was replaced." >&2
+  exit 1
+fi
+sh "$root/.ctx/ctx" check
+rc=$?
+[ "$rc" -eq 1 ] && exit 1
+exit 0
