@@ -139,11 +139,11 @@ def main():
         git(inst, "push", "-q", "origin", "main")
 
         # update: a release reaches the instance by a merge, no conflict
-        put(system, ".ctx/VERSION", "0.1.1\n")
+        put(system, ".ctx/VERSION", "9.9.9\n")
         put(system, "AGENTS.md", open(os.path.join(system, "AGENTS.md"), encoding="utf-8").read() + "\nA new line.\n")
         git(system, "commit", "-q", "-am", "system 2")
         out = ctx(inst, "update")
-        ok("update merges the release", "-> 0.1.1" in out and ctx(inst, "version").strip() == "0.1.1", out)
+        ok("update merges the release", "-> 9.9.9" in out and ctx(inst, "version").strip() == "9.9.9", out)
         ok("the merge is a real merge", len(git(inst, "rev-list", "--parents", "-1", "HEAD").split()) == 3)
         ok("update twice: up to date", "up to date" in ctx(inst, "update"))
         head = git(inst, "rev-parse", "HEAD").strip()
