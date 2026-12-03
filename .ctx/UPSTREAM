@@ -1,2 +1,3 @@
 # The system repo's address, one line. `ctx update` fetches from here when the
 # clone has no `upstream` remote (CI, a cloud session's fresh clone).
+https://github.com/tailop/ctx.git

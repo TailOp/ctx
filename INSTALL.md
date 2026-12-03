@@ -55,7 +55,7 @@ Both raise an OS prompt the owner accepts; open a new terminal afterwards.
 Check with `git --version` and `python --version` (or `python3`, or `py -3`).
 
 ```
-git clone <this system repo's URL> <folder>
+git clone https://github.com/tailop/ctx.git <folder>
 cd <folder>
 python .ctx/ctx.py init --origin <the private repo's URL>
 git push -u origin main
@@ -73,7 +73,7 @@ The owner has created the private repo (with a README, so that the session
 can open on it) and started you in it. Then:
 
 ```
-git remote add upstream <this system repo's URL>
+git remote add upstream https://github.com/tailop/ctx.git
 git fetch upstream main
 git merge --allow-unrelated-histories --no-edit upstream/main
 python3 .ctx/ctx.py init

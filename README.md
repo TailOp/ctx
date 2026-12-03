@@ -20,7 +20,7 @@ Copilot, Codex, Cursor.
 
 ## Getting it
 
-Open your agent and say: *"Install <this repo's URL> for me."* It reads
+Open your agent and say: *"Install https://github.com/tailop/ctx for me."* It reads
 `INSTALL.md`, asks you a few questions, and does the rest. What it needs from
 you: a private, empty repo on your forge, and on your own machine git and
 Python 3.8+.
@@ -41,3 +41,5 @@ healthy.
 | `corpus/` | Yours: the memory, your own rules in `corpus/README.md`, a generated `INDEX.md` |
 | `inbox/`, `scratch/` | Yours, never committed |
 | everything else | The system's, from `upstream`, never edited in your repo |
+
+MIT licensed. Made by [Tailop](https://tailop.se).
